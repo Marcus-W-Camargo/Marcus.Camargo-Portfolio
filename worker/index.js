@@ -1,50 +1,6 @@
+import { CANONICAL_HOSTNAME, resolvePortfolioRoute } from "../src/seo";
+
 const LEGACY_HOSTNAME = "marcuscamargo-portfolio.mcpt.workers.dev";
-const CANONICAL_HOSTNAME = "marcuscamargo-portfolio.com.br";
-const CANONICAL_ORIGIN = `https://${CANONICAL_HOSTNAME}`;
-
-const SEO_BY_PATH = {
-  "/": {
-    title: "Marcus Camargo | Portfólio",
-    description:
-      "Marcus Camargo — desenvolvimento de sites, aplicações web e mobile, integrações, automações e chatbots.",
-    index: true,
-  },
-  "/recrutadores": {
-    title: "Para recrutadores | Marcus Camargo",
-    description:
-      "Conheça a experiência, os projetos, as competências técnicas e a forma de trabalho de Marcus Camargo.",
-    index: true,
-  },
-  "/privacidade": {
-    title: "Política de Privacidade | Marcus Camargo",
-    description:
-      "Consulte a Política de Privacidade do portfólio de Marcus Camargo e saiba como os dados são tratados.",
-    index: true,
-  },
-  "/apoie": {
-    title: "Apoie | Marcus Camargo",
-    description:
-      "Conheça formas de apoiar os projetos independentes desenvolvidos por Marcus Camargo.",
-    index: true,
-  },
-};
-
-const normalizePath = (pathname) => pathname.replace(/\/+$/, "") || "/";
-
-const getSeo = (pathname) => {
-  const path = normalizePath(pathname);
-  const page = SEO_BY_PATH[path];
-  const canonicalPath = page ? path : "/";
-
-  return {
-    title: page?.title ?? "Marcus Camargo | Portfólio",
-    description:
-      page?.description ??
-      "Projetos reais, soluções digitais e evolução técnica em desenvolvimento web e mobile.",
-    robots: page?.index ? "index, follow" : "noindex, nofollow",
-    canonicalUrl: `${CANONICAL_ORIGIN}${canonicalPath === "/" ? "/" : canonicalPath}`,
-  };
-};
 
 const attributeHandler = (attribute, value) => ({
   element(element) {
@@ -77,7 +33,7 @@ export default {
       return response;
     }
 
-    const seo = getSeo(url.pathname);
+    const { seo } = resolvePortfolioRoute(url.pathname);
 
     return new HTMLRewriter()
       .on("title", titleHandler(seo.title))
